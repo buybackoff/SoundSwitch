@@ -33,21 +33,21 @@ namespace SoundSwitch.UI.Forms
         /// </summary>
         private void InitializeComponent()
         {
-            System.Windows.Forms.ListViewGroup listViewGroup3 = new System.Windows.Forms.ListViewGroup("Selected", System.Windows.Forms.HorizontalAlignment.Center);
-            System.Windows.Forms.ListViewGroup listViewGroup4 = new System.Windows.Forms.ListViewGroup("Selected", System.Windows.Forms.HorizontalAlignment.Center);
+            System.Windows.Forms.ListViewGroup listViewGroup1 = new System.Windows.Forms.ListViewGroup("Selected", System.Windows.Forms.HorizontalAlignment.Center);
+            System.Windows.Forms.ListViewGroup listViewGroup2 = new System.Windows.Forms.ListViewGroup("Selected", System.Windows.Forms.HorizontalAlignment.Center);
             startWithWindowsCheckBox = new System.Windows.Forms.CheckBox();
             closeButton = new System.Windows.Forms.Button();
             switchCommunicationDeviceCheckBox = new System.Windows.Forms.CheckBox();
             tabControl = new System.Windows.Forms.TabControl();
             playbackTabPage = new System.Windows.Forms.TabPage();
-            playbackListView = new ListViewExtended();
+            playbackListView = new SoundSwitch.UI.Component.ListView.ListViewExtended();
             recordingTabPage = new System.Windows.Forms.TabPage();
-            recordingListView = new ListViewExtended();
+            recordingListView = new SoundSwitch.UI.Component.ListView.ListViewExtended();
             profileTabPage = new System.Windows.Forms.TabPage();
             editProfileButton = new System.Windows.Forms.Button();
             deleteProfileButton = new System.Windows.Forms.Button();
             profileExplanationLabel = new System.Windows.Forms.Label();
-            profilesListView = new IconListView();
+            profilesListView = new SoundSwitch.UI.Component.ListView.IconListView();
             addProfileButton = new System.Windows.Forms.Button();
             appSettingTabPage = new System.Windows.Forms.TabPage();
             notificationsGroupBox = new System.Windows.Forms.GroupBox();
@@ -66,12 +66,6 @@ namespace SoundSwitch.UI.Forms
             deleteSoundButton = new System.Windows.Forms.Button();
             languageGroupBox = new System.Windows.Forms.GroupBox();
             languageComboBox = new System.Windows.Forms.ComboBox();
-            updateSettingsGroupBox = new System.Windows.Forms.GroupBox();
-            telemetryCheckbox = new System.Windows.Forms.CheckBox();
-            updateNeverRadioButton = new System.Windows.Forms.RadioButton();
-            updateNotifyRadioButton = new System.Windows.Forms.RadioButton();
-            updateSilentRadioButton = new System.Windows.Forms.RadioButton();
-            includeBetaVersionsCheckBox = new System.Windows.Forms.CheckBox();
             audioSettingsGroupBox = new System.Windows.Forms.GroupBox();
             quickMenuCheckbox = new System.Windows.Forms.CheckBox();
             keepVolumeCheckbox = new System.Windows.Forms.CheckBox();
@@ -122,7 +116,6 @@ namespace SoundSwitch.UI.Forms
             bannerGroupBox.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)onScreenUpDown).BeginInit();
             languageGroupBox.SuspendLayout();
-            updateSettingsGroupBox.SuspendLayout();
             audioSettingsGroupBox.SuspendLayout();
             basicSettingsGroupBox.SuspendLayout();
             troubleshootingTabPage.SuspendLayout();
@@ -141,7 +134,7 @@ namespace SoundSwitch.UI.Forms
             startWithWindowsCheckBox.AutoSize = true;
             startWithWindowsCheckBox.Location = new System.Drawing.Point(6, 23);
             startWithWindowsCheckBox.Name = "startWithWindowsCheckBox";
-            startWithWindowsCheckBox.Size = new System.Drawing.Size(203, 19);
+            startWithWindowsCheckBox.Size = new System.Drawing.Size(250, 24);
             startWithWindowsCheckBox.TabIndex = 7;
             startWithWindowsCheckBox.Text = "Start automatically with Windows";
             startWithWindowsCheckBox.UseVisualStyleBackColor = true;
@@ -149,7 +142,7 @@ namespace SoundSwitch.UI.Forms
             // 
             // closeButton
             // 
-            closeButton.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right;
+            closeButton.Anchor = ((System.Windows.Forms.AnchorStyles)(System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right));
             closeButton.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             closeButton.Location = new System.Drawing.Point(698, 517);
             closeButton.Name = "closeButton";
@@ -164,7 +157,7 @@ namespace SoundSwitch.UI.Forms
             switchCommunicationDeviceCheckBox.AutoSize = true;
             switchCommunicationDeviceCheckBox.Location = new System.Drawing.Point(6, 23);
             switchCommunicationDeviceCheckBox.Name = "switchCommunicationDeviceCheckBox";
-            switchCommunicationDeviceCheckBox.Size = new System.Drawing.Size(230, 19);
+            switchCommunicationDeviceCheckBox.Size = new System.Drawing.Size(282, 24);
             switchCommunicationDeviceCheckBox.TabIndex = 12;
             switchCommunicationDeviceCheckBox.Text = "Switch Default Communication Device";
             switchCommunicationDeviceCheckBox.UseVisualStyleBackColor = true;
@@ -172,7 +165,7 @@ namespace SoundSwitch.UI.Forms
             // 
             // tabControl
             // 
-            tabControl.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            tabControl.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right));
             tabControl.Controls.Add(playbackTabPage);
             tabControl.Controls.Add(recordingTabPage);
             tabControl.Controls.Add(profileTabPage);
@@ -188,10 +181,10 @@ namespace SoundSwitch.UI.Forms
             // playbackTabPage
             // 
             playbackTabPage.Controls.Add(playbackListView);
-            playbackTabPage.Location = new System.Drawing.Point(4, 24);
+            playbackTabPage.Location = new System.Drawing.Point(4, 29);
             playbackTabPage.Name = "playbackTabPage";
             playbackTabPage.Padding = new System.Windows.Forms.Padding(3);
-            playbackTabPage.Size = new System.Drawing.Size(749, 457);
+            playbackTabPage.Size = new System.Drawing.Size(749, 452);
             playbackTabPage.TabIndex = 0;
             playbackTabPage.Text = "Playback";
             playbackTabPage.UseVisualStyleBackColor = true;
@@ -201,14 +194,14 @@ namespace SoundSwitch.UI.Forms
             playbackListView.BorderStyle = System.Windows.Forms.BorderStyle.None;
             playbackListView.CheckBoxes = true;
             playbackListView.Dock = System.Windows.Forms.DockStyle.Fill;
-            listViewGroup3.Header = "Selected";
-            listViewGroup3.HeaderAlignment = System.Windows.Forms.HorizontalAlignment.Center;
-            listViewGroup3.Name = "selectedGroup";
-            playbackListView.Groups.AddRange(new System.Windows.Forms.ListViewGroup[] { listViewGroup3 });
+            listViewGroup1.Header = "Selected";
+            listViewGroup1.HeaderAlignment = System.Windows.Forms.HorizontalAlignment.Center;
+            listViewGroup1.Name = "selectedGroup";
+            playbackListView.Groups.AddRange(new System.Windows.Forms.ListViewGroup[] { listViewGroup1 });
             playbackListView.HeaderStyle = System.Windows.Forms.ColumnHeaderStyle.None;
             playbackListView.Location = new System.Drawing.Point(3, 3);
             playbackListView.Name = "playbackListView";
-            playbackListView.Size = new System.Drawing.Size(743, 451);
+            playbackListView.Size = new System.Drawing.Size(743, 446);
             playbackListView.TabIndex = 14;
             playbackListView.UseCompatibleStateImageBehavior = false;
             playbackListView.View = System.Windows.Forms.View.Details;
@@ -216,10 +209,10 @@ namespace SoundSwitch.UI.Forms
             // recordingTabPage
             // 
             recordingTabPage.Controls.Add(recordingListView);
-            recordingTabPage.Location = new System.Drawing.Point(4, 24);
+            recordingTabPage.Location = new System.Drawing.Point(4, 29);
             recordingTabPage.Name = "recordingTabPage";
             recordingTabPage.Padding = new System.Windows.Forms.Padding(3);
-            recordingTabPage.Size = new System.Drawing.Size(749, 457);
+            recordingTabPage.Size = new System.Drawing.Size(749, 452);
             recordingTabPage.TabIndex = 1;
             recordingTabPage.Text = "Recording";
             recordingTabPage.UseVisualStyleBackColor = true;
@@ -230,14 +223,14 @@ namespace SoundSwitch.UI.Forms
             recordingListView.BorderStyle = System.Windows.Forms.BorderStyle.None;
             recordingListView.CheckBoxes = true;
             recordingListView.Dock = System.Windows.Forms.DockStyle.Fill;
-            listViewGroup4.Header = "Selected";
-            listViewGroup4.HeaderAlignment = System.Windows.Forms.HorizontalAlignment.Center;
-            listViewGroup4.Name = "selectedGroup";
-            recordingListView.Groups.AddRange(new System.Windows.Forms.ListViewGroup[] { listViewGroup4 });
+            listViewGroup2.Header = "Selected";
+            listViewGroup2.HeaderAlignment = System.Windows.Forms.HorizontalAlignment.Center;
+            listViewGroup2.Name = "selectedGroup";
+            recordingListView.Groups.AddRange(new System.Windows.Forms.ListViewGroup[] { listViewGroup2 });
             recordingListView.HeaderStyle = System.Windows.Forms.ColumnHeaderStyle.None;
             recordingListView.Location = new System.Drawing.Point(3, 3);
             recordingListView.Name = "recordingListView";
-            recordingListView.Size = new System.Drawing.Size(743, 451);
+            recordingListView.Size = new System.Drawing.Size(743, 446);
             recordingListView.TabIndex = 17;
             recordingListView.UseCompatibleStateImageBehavior = false;
             recordingListView.View = System.Windows.Forms.View.Details;
@@ -249,20 +242,20 @@ namespace SoundSwitch.UI.Forms
             profileTabPage.Controls.Add(profileExplanationLabel);
             profileTabPage.Controls.Add(profilesListView);
             profileTabPage.Controls.Add(addProfileButton);
-            profileTabPage.Location = new System.Drawing.Point(4, 24);
+            profileTabPage.Location = new System.Drawing.Point(4, 29);
             profileTabPage.Name = "profileTabPage";
             profileTabPage.Padding = new System.Windows.Forms.Padding(3);
-            profileTabPage.Size = new System.Drawing.Size(749, 457);
+            profileTabPage.Size = new System.Drawing.Size(749, 452);
             profileTabPage.TabIndex = 3;
             profileTabPage.Text = "Profiles";
             profileTabPage.UseVisualStyleBackColor = true;
             // 
             // editProfileButton
             // 
-            editProfileButton.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right;
+            editProfileButton.Anchor = ((System.Windows.Forms.AnchorStyles)(System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right));
             editProfileButton.Enabled = false;
             editProfileButton.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            editProfileButton.Location = new System.Drawing.Point(537, 425);
+            editProfileButton.Location = new System.Drawing.Point(537, 420);
             editProfileButton.Name = "editProfileButton";
             editProfileButton.Size = new System.Drawing.Size(100, 26);
             editProfileButton.TabIndex = 5;
@@ -273,10 +266,10 @@ namespace SoundSwitch.UI.Forms
             // 
             // deleteProfileButton
             // 
-            deleteProfileButton.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right;
+            deleteProfileButton.Anchor = ((System.Windows.Forms.AnchorStyles)(System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right));
             deleteProfileButton.Enabled = false;
             deleteProfileButton.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            deleteProfileButton.Location = new System.Drawing.Point(643, 425);
+            deleteProfileButton.Location = new System.Drawing.Point(643, 420);
             deleteProfileButton.Name = "deleteProfileButton";
             deleteProfileButton.Size = new System.Drawing.Size(100, 26);
             deleteProfileButton.TabIndex = 4;
@@ -287,24 +280,24 @@ namespace SoundSwitch.UI.Forms
             // 
             // profileExplanationLabel
             // 
-            profileExplanationLabel.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
+            profileExplanationLabel.Anchor = ((System.Windows.Forms.AnchorStyles)(System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left));
             profileExplanationLabel.AutoSize = true;
-            profileExplanationLabel.Location = new System.Drawing.Point(6, 338);
+            profileExplanationLabel.Location = new System.Drawing.Point(6, 333);
             profileExplanationLabel.MaximumSize = new System.Drawing.Size(500, 0);
             profileExplanationLabel.Name = "profileExplanationLabel";
-            profileExplanationLabel.Size = new System.Drawing.Size(100, 30);
+            profileExplanationLabel.Size = new System.Drawing.Size(127, 40);
             profileExplanationLabel.TabIndex = 3;
             profileExplanationLabel.Text = "Explanation line 1\r\nOptional line 2";
             // 
             // profilesListView
             // 
-            profilesListView.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            profilesListView.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right));
             profilesListView.FullRowSelect = true;
             profilesListView.Location = new System.Drawing.Point(3, 3);
             profilesListView.Name = "profilesListView";
             profilesListView.OwnerDraw = true;
             profilesListView.ShowGroups = false;
-            profilesListView.Size = new System.Drawing.Size(740, 328);
+            profilesListView.Size = new System.Drawing.Size(740, 323);
             profilesListView.Sorting = System.Windows.Forms.SortOrder.Ascending;
             profilesListView.TabIndex = 2;
             profilesListView.UseCompatibleStateImageBehavior = false;
@@ -314,8 +307,8 @@ namespace SoundSwitch.UI.Forms
             // 
             // addProfileButton
             // 
-            addProfileButton.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right;
-            addProfileButton.Location = new System.Drawing.Point(431, 425);
+            addProfileButton.Anchor = ((System.Windows.Forms.AnchorStyles)(System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right));
+            addProfileButton.Location = new System.Drawing.Point(431, 420);
             addProfileButton.Name = "addProfileButton";
             addProfileButton.Size = new System.Drawing.Size(100, 26);
             addProfileButton.TabIndex = 1;
@@ -328,12 +321,11 @@ namespace SoundSwitch.UI.Forms
             // 
             appSettingTabPage.Controls.Add(notificationsGroupBox);
             appSettingTabPage.Controls.Add(languageGroupBox);
-            appSettingTabPage.Controls.Add(updateSettingsGroupBox);
             appSettingTabPage.Controls.Add(audioSettingsGroupBox);
             appSettingTabPage.Controls.Add(basicSettingsGroupBox);
-            appSettingTabPage.Location = new System.Drawing.Point(4, 24);
+            appSettingTabPage.Location = new System.Drawing.Point(4, 29);
             appSettingTabPage.Name = "appSettingTabPage";
-            appSettingTabPage.Size = new System.Drawing.Size(749, 457);
+            appSettingTabPage.Size = new System.Drawing.Size(749, 452);
             appSettingTabPage.TabIndex = 2;
             appSettingTabPage.Text = "Settings";
             appSettingTabPage.UseVisualStyleBackColor = true;
@@ -394,7 +386,7 @@ namespace SoundSwitch.UI.Forms
             usePrimaryScreenCheckbox.AutoSize = true;
             usePrimaryScreenCheckbox.Location = new System.Drawing.Point(6, 106);
             usePrimaryScreenCheckbox.Name = "usePrimaryScreenCheckbox";
-            usePrimaryScreenCheckbox.Size = new System.Drawing.Size(165, 19);
+            usePrimaryScreenCheckbox.Size = new System.Drawing.Size(201, 24);
             usePrimaryScreenCheckbox.TabIndex = 26;
             usePrimaryScreenCheckbox.Text = "Always use primary screen";
             usePrimaryScreenCheckbox.UseVisualStyleBackColor = true;
@@ -415,7 +407,7 @@ namespace SoundSwitch.UI.Forms
             positionComboBox.FormattingEnabled = true;
             positionComboBox.Location = new System.Drawing.Point(167, 19);
             positionComboBox.Name = "positionComboBox";
-            positionComboBox.Size = new System.Drawing.Size(130, 23);
+            positionComboBox.Size = new System.Drawing.Size(130, 28);
             positionComboBox.TabIndex = 17;
             positionComboBox.SelectedValueChanged += PositionComboBox_SelectedValueChanged;
             // 
@@ -425,7 +417,7 @@ namespace SoundSwitch.UI.Forms
             microphoneMuteComboBox.FormattingEnabled = true;
             microphoneMuteComboBox.Location = new System.Drawing.Point(167, 77);
             microphoneMuteComboBox.Name = "microphoneMuteComboBox";
-            microphoneMuteComboBox.Size = new System.Drawing.Size(130, 23);
+            microphoneMuteComboBox.Size = new System.Drawing.Size(130, 28);
             microphoneMuteComboBox.TabIndex = 31;
             microphoneMuteComboBox.SelectedValueChanged += MicrophoneMuteNotificationComboBox_SelectedValueChanged;
             // 
@@ -434,7 +426,7 @@ namespace SoundSwitch.UI.Forms
             singleNotificationCheckbox.AutoSize = true;
             singleNotificationCheckbox.Location = new System.Drawing.Point(6, 131);
             singleNotificationCheckbox.Name = "singleNotificationCheckbox";
-            singleNotificationCheckbox.Size = new System.Drawing.Size(124, 19);
+            singleNotificationCheckbox.Size = new System.Drawing.Size(152, 24);
             singleNotificationCheckbox.TabIndex = 27;
             singleNotificationCheckbox.Text = "Single Notification";
             singleNotificationCheckbox.UseVisualStyleBackColor = true;
@@ -454,7 +446,7 @@ namespace SoundSwitch.UI.Forms
             // 
             onScreenUpDown.Location = new System.Drawing.Point(167, 48);
             onScreenUpDown.Name = "onScreenUpDown";
-            onScreenUpDown.Size = new System.Drawing.Size(39, 23);
+            onScreenUpDown.Size = new System.Drawing.Size(39, 27);
             onScreenUpDown.TabIndex = 28;
             onScreenUpDown.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
@@ -464,7 +456,7 @@ namespace SoundSwitch.UI.Forms
             notificationComboBox.FormattingEnabled = true;
             notificationComboBox.Location = new System.Drawing.Point(6, 22);
             notificationComboBox.Name = "notificationComboBox";
-            notificationComboBox.Size = new System.Drawing.Size(237, 23);
+            notificationComboBox.Size = new System.Drawing.Size(237, 28);
             notificationComboBox.TabIndex = 16;
             notificationComboBox.SelectedValueChanged += NotificationComboBox_SelectedValueChanged;
             // 
@@ -481,7 +473,7 @@ namespace SoundSwitch.UI.Forms
             // 
             // deleteSoundButton
             // 
-            deleteSoundButton.Image = Properties.Resources.delete;
+            deleteSoundButton.Image = global::SoundSwitch.Properties.Resources.delete;
             deleteSoundButton.Location = new System.Drawing.Point(279, 21);
             deleteSoundButton.Name = "deleteSoundButton";
             deleteSoundButton.Size = new System.Drawing.Size(24, 24);
@@ -506,80 +498,9 @@ namespace SoundSwitch.UI.Forms
             languageComboBox.FormattingEnabled = true;
             languageComboBox.Location = new System.Drawing.Point(6, 22);
             languageComboBox.Name = "languageComboBox";
-            languageComboBox.Size = new System.Drawing.Size(237, 23);
+            languageComboBox.Size = new System.Drawing.Size(237, 28);
             languageComboBox.TabIndex = 17;
             languageComboBox.SelectedIndexChanged += LanguageComboBox_SelectedIndexChanged;
-            // 
-            // updateSettingsGroupBox
-            // 
-            updateSettingsGroupBox.Controls.Add(telemetryCheckbox);
-            updateSettingsGroupBox.Controls.Add(updateNeverRadioButton);
-            updateSettingsGroupBox.Controls.Add(updateNotifyRadioButton);
-            updateSettingsGroupBox.Controls.Add(updateSilentRadioButton);
-            updateSettingsGroupBox.Controls.Add(includeBetaVersionsCheckBox);
-            updateSettingsGroupBox.Location = new System.Drawing.Point(396, 3);
-            updateSettingsGroupBox.Name = "updateSettingsGroupBox";
-            updateSettingsGroupBox.Size = new System.Drawing.Size(347, 156);
-            updateSettingsGroupBox.TabIndex = 14;
-            updateSettingsGroupBox.TabStop = false;
-            updateSettingsGroupBox.Text = "Update Settings";
-            // 
-            // telemetryCheckbox
-            // 
-            telemetryCheckbox.AutoSize = true;
-            telemetryCheckbox.Location = new System.Drawing.Point(6, 130);
-            telemetryCheckbox.Name = "telemetryCheckbox";
-            telemetryCheckbox.Size = new System.Drawing.Size(77, 19);
-            telemetryCheckbox.TabIndex = 22;
-            telemetryCheckbox.Text = "Telemetry";
-            telemetryCheckbox.UseVisualStyleBackColor = true;
-            // 
-            // updateNeverRadioButton
-            // 
-            updateNeverRadioButton.AutoSize = true;
-            updateNeverRadioButton.Location = new System.Drawing.Point(6, 71);
-            updateNeverRadioButton.Name = "updateNeverRadioButton";
-            updateNeverRadioButton.Size = new System.Drawing.Size(153, 19);
-            updateNeverRadioButton.TabIndex = 21;
-            updateNeverRadioButton.TabStop = true;
-            updateNeverRadioButton.Text = "Never check for updates";
-            updateNeverRadioButton.UseVisualStyleBackColor = true;
-            updateNeverRadioButton.CheckedChanged += UpdateNeverRadioButton_CheckedChanged;
-            // 
-            // updateNotifyRadioButton
-            // 
-            updateNotifyRadioButton.AutoSize = true;
-            updateNotifyRadioButton.Location = new System.Drawing.Point(6, 46);
-            updateNotifyRadioButton.Name = "updateNotifyRadioButton";
-            updateNotifyRadioButton.Size = new System.Drawing.Size(223, 19);
-            updateNotifyRadioButton.TabIndex = 20;
-            updateNotifyRadioButton.TabStop = true;
-            updateNotifyRadioButton.Text = "Notify me when updates are available";
-            updateNotifyRadioButton.UseVisualStyleBackColor = true;
-            updateNotifyRadioButton.CheckedChanged += UpdateNotifyRadioButton_CheckedChanged;
-            // 
-            // updateSilentRadioButton
-            // 
-            updateSilentRadioButton.AutoSize = true;
-            updateSilentRadioButton.Location = new System.Drawing.Point(6, 21);
-            updateSilentRadioButton.Name = "updateSilentRadioButton";
-            updateSilentRadioButton.Size = new System.Drawing.Size(176, 19);
-            updateSilentRadioButton.TabIndex = 19;
-            updateSilentRadioButton.TabStop = true;
-            updateSilentRadioButton.Text = "Install updates automatically";
-            updateSilentRadioButton.UseVisualStyleBackColor = true;
-            updateSilentRadioButton.CheckedChanged += UpdateSilentRadioButton_CheckedChanged;
-            // 
-            // includeBetaVersionsCheckBox
-            // 
-            includeBetaVersionsCheckBox.AutoSize = true;
-            includeBetaVersionsCheckBox.Location = new System.Drawing.Point(6, 103);
-            includeBetaVersionsCheckBox.Name = "includeBetaVersionsCheckBox";
-            includeBetaVersionsCheckBox.Size = new System.Drawing.Size(137, 19);
-            includeBetaVersionsCheckBox.TabIndex = 18;
-            includeBetaVersionsCheckBox.Text = "Include Beta versions";
-            includeBetaVersionsCheckBox.UseVisualStyleBackColor = true;
-            includeBetaVersionsCheckBox.CheckedChanged += BetaVersionCheckbox_CheckedChanged;
             // 
             // audioSettingsGroupBox
             // 
@@ -603,7 +524,7 @@ namespace SoundSwitch.UI.Forms
             quickMenuCheckbox.AutoSize = true;
             quickMenuCheckbox.Location = new System.Drawing.Point(6, 103);
             quickMenuCheckbox.Name = "quickMenuCheckbox";
-            quickMenuCheckbox.Size = new System.Drawing.Size(144, 19);
+            quickMenuCheckbox.Size = new System.Drawing.Size(171, 24);
             quickMenuCheckbox.TabIndex = 27;
             quickMenuCheckbox.Text = "QuickMenu on hotkey";
             quickMenuCheckbox.UseVisualStyleBackColor = true;
@@ -622,7 +543,7 @@ namespace SoundSwitch.UI.Forms
             foregroundAppCheckbox.AutoSize = true;
             foregroundAppCheckbox.Location = new System.Drawing.Point(6, 48);
             foregroundAppCheckbox.Name = "foregroundAppCheckbox";
-            foregroundAppCheckbox.Size = new System.Drawing.Size(149, 19);
+            foregroundAppCheckbox.Size = new System.Drawing.Size(182, 24);
             foregroundAppCheckbox.TabIndex = 25;
             foregroundAppCheckbox.Text = "Switch Foreground app";
             foregroundAppCheckbox.UseVisualStyleBackColor = true;
@@ -643,7 +564,7 @@ namespace SoundSwitch.UI.Forms
             cycleThroughComboBox.FormattingEnabled = true;
             cycleThroughComboBox.Location = new System.Drawing.Point(167, 190);
             cycleThroughComboBox.Name = "cycleThroughComboBox";
-            cycleThroughComboBox.Size = new System.Drawing.Size(182, 23);
+            cycleThroughComboBox.Size = new System.Drawing.Size(182, 28);
             cycleThroughComboBox.TabIndex = 22;
             cycleThroughComboBox.SelectedValueChanged += CyclerComboBox_SelectedValueChanged;
             // 
@@ -662,7 +583,7 @@ namespace SoundSwitch.UI.Forms
             tooltipInfoComboBox.FormattingEnabled = true;
             tooltipInfoComboBox.Location = new System.Drawing.Point(167, 154);
             tooltipInfoComboBox.Name = "tooltipInfoComboBox";
-            tooltipInfoComboBox.Size = new System.Drawing.Size(182, 23);
+            tooltipInfoComboBox.Size = new System.Drawing.Size(182, 28);
             tooltipInfoComboBox.TabIndex = 20;
             tooltipInfoComboBox.SelectedValueChanged += TooltipInfoComboBox_SelectedValueChanged;
             // 
@@ -695,7 +616,7 @@ namespace SoundSwitch.UI.Forms
             iconDoubleClickComboBox.FormattingEnabled = true;
             iconDoubleClickComboBox.Location = new System.Drawing.Point(167, 80);
             iconDoubleClickComboBox.Name = "iconDoubleClickComboBox";
-            iconDoubleClickComboBox.Size = new System.Drawing.Size(182, 23);
+            iconDoubleClickComboBox.Size = new System.Drawing.Size(182, 28);
             iconDoubleClickComboBox.TabIndex = 28;
             iconDoubleClickComboBox.SelectedIndexChanged += IconDoubleClickComboBox_SelectedIndexChanged;
             // 
@@ -714,7 +635,7 @@ namespace SoundSwitch.UI.Forms
             iconChangeChoicesComboBox.FormattingEnabled = true;
             iconChangeChoicesComboBox.Location = new System.Drawing.Point(167, 51);
             iconChangeChoicesComboBox.Name = "iconChangeChoicesComboBox";
-            iconChangeChoicesComboBox.Size = new System.Drawing.Size(182, 23);
+            iconChangeChoicesComboBox.Size = new System.Drawing.Size(182, 28);
             iconChangeChoicesComboBox.TabIndex = 26;
             iconChangeChoicesComboBox.SelectedIndexChanged += IconChangeChoicesComboBox_SelectedIndexChanged;
             // 
@@ -724,10 +645,10 @@ namespace SoundSwitch.UI.Forms
             troubleshootingTabPage.Controls.Add(exportLogFilesGroupBox);
             troubleshootingTabPage.Controls.Add(resetAudioDevicesGroupBox);
             troubleshootingTabPage.Controls.Add(soundSwitchGroupBox);
-            troubleshootingTabPage.Location = new System.Drawing.Point(4, 24);
+            troubleshootingTabPage.Location = new System.Drawing.Point(4, 29);
             troubleshootingTabPage.Name = "troubleshootingTabPage";
             troubleshootingTabPage.Padding = new System.Windows.Forms.Padding(3);
-            troubleshootingTabPage.Size = new System.Drawing.Size(749, 457);
+            troubleshootingTabPage.Size = new System.Drawing.Size(749, 452);
             troubleshootingTabPage.TabIndex = 4;
             troubleshootingTabPage.Text = "Troubleshooting";
             troubleshootingTabPage.UseVisualStyleBackColor = true;
@@ -746,7 +667,7 @@ namespace SoundSwitch.UI.Forms
             // 
             // importConfigFileButton
             // 
-            importConfigFileButton.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right;
+            importConfigFileButton.Anchor = ((System.Windows.Forms.AnchorStyles)(System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right));
             importConfigFileButton.Location = new System.Drawing.Point(128, 117);
             importConfigFileButton.Name = "importConfigFileButton";
             importConfigFileButton.Size = new System.Drawing.Size(75, 23);
@@ -757,7 +678,7 @@ namespace SoundSwitch.UI.Forms
             // 
             // exportConfigFileButton
             // 
-            exportConfigFileButton.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right;
+            exportConfigFileButton.Anchor = ((System.Windows.Forms.AnchorStyles)(System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right));
             exportConfigFileButton.Location = new System.Drawing.Point(209, 117);
             exportConfigFileButton.Name = "exportConfigFileButton";
             exportConfigFileButton.Size = new System.Drawing.Size(75, 23);
@@ -768,7 +689,7 @@ namespace SoundSwitch.UI.Forms
             // 
             // configFileLabel
             // 
-            configFileLabel.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            configFileLabel.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right));
             configFileLabel.Location = new System.Drawing.Point(6, 19);
             configFileLabel.Name = "configFileLabel";
             configFileLabel.Size = new System.Drawing.Size(278, 95);
@@ -788,7 +709,7 @@ namespace SoundSwitch.UI.Forms
             // 
             // exportLogFilesButton
             // 
-            exportLogFilesButton.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right;
+            exportLogFilesButton.Anchor = ((System.Windows.Forms.AnchorStyles)(System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right));
             exportLogFilesButton.Location = new System.Drawing.Point(209, 116);
             exportLogFilesButton.Name = "exportLogFilesButton";
             exportLogFilesButton.Size = new System.Drawing.Size(75, 23);
@@ -799,7 +720,7 @@ namespace SoundSwitch.UI.Forms
             // 
             // exportLogFilesLabel
             // 
-            exportLogFilesLabel.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            exportLogFilesLabel.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right));
             exportLogFilesLabel.Location = new System.Drawing.Point(6, 19);
             exportLogFilesLabel.Name = "exportLogFilesLabel";
             exportLogFilesLabel.Size = new System.Drawing.Size(278, 94);
@@ -819,7 +740,7 @@ namespace SoundSwitch.UI.Forms
             // 
             // resetAudioDevicesLabel
             // 
-            resetAudioDevicesLabel.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            resetAudioDevicesLabel.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right));
             resetAudioDevicesLabel.Location = new System.Drawing.Point(6, 19);
             resetAudioDevicesLabel.Name = "resetAudioDevicesLabel";
             resetAudioDevicesLabel.Size = new System.Drawing.Size(278, 94);
@@ -828,7 +749,7 @@ namespace SoundSwitch.UI.Forms
             // 
             // resetAudioDevicesButton
             // 
-            resetAudioDevicesButton.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right;
+            resetAudioDevicesButton.Anchor = ((System.Windows.Forms.AnchorStyles)(System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right));
             resetAudioDevicesButton.Location = new System.Drawing.Point(209, 116);
             resetAudioDevicesButton.Name = "resetAudioDevicesButton";
             resetAudioDevicesButton.Size = new System.Drawing.Size(75, 23);
@@ -856,7 +777,7 @@ namespace SoundSwitch.UI.Forms
             // 
             // troubleshootingLabel
             // 
-            troubleshootingLabel.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            troubleshootingLabel.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right));
             troubleshootingLabel.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Italic);
             troubleshootingLabel.Location = new System.Drawing.Point(6, 94);
             troubleshootingLabel.Name = "troubleshootingLabel";
@@ -868,7 +789,7 @@ namespace SoundSwitch.UI.Forms
             // 
             // soundSwitchPictureBox
             // 
-            soundSwitchPictureBox.Image = Properties.Resources.SoundSwitch48;
+            soundSwitchPictureBox.Image = global::SoundSwitch.Properties.Resources.SoundSwitch48;
             soundSwitchPictureBox.Location = new System.Drawing.Point(102, 42);
             soundSwitchPictureBox.Name = "soundSwitchPictureBox";
             soundSwitchPictureBox.Size = new System.Drawing.Size(51, 49);
@@ -878,7 +799,7 @@ namespace SoundSwitch.UI.Forms
             // 
             // discordPictureBox
             // 
-            discordPictureBox.Image = Properties.Resources.DiscordMarkBlue32;
+            discordPictureBox.Image = global::SoundSwitch.Properties.Resources.DiscordMarkBlue32;
             discordPictureBox.Location = new System.Drawing.Point(112, 344);
             discordPictureBox.Name = "discordPictureBox";
             discordPictureBox.Padding = new System.Windows.Forms.Padding(7);
@@ -891,7 +812,7 @@ namespace SoundSwitch.UI.Forms
             // 
             donateLinkLabel.Anchor = System.Windows.Forms.AnchorStyles.Left;
             donateLinkLabel.AutoSize = true;
-            donateLinkLabel.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
+            donateLinkLabel.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)0));
             donateLinkLabel.Location = new System.Drawing.Point(164, 408);
             donateLinkLabel.Name = "donateLinkLabel";
             donateLinkLabel.Size = new System.Drawing.Size(60, 21);
@@ -903,7 +824,7 @@ namespace SoundSwitch.UI.Forms
             // 
             // gitHubPictureBox
             // 
-            gitHubPictureBox.Image = Properties.Resources.GitHubMark32;
+            gitHubPictureBox.Image = global::SoundSwitch.Properties.Resources.GitHubMark32;
             gitHubPictureBox.Location = new System.Drawing.Point(112, 292);
             gitHubPictureBox.Name = "gitHubPictureBox";
             gitHubPictureBox.Padding = new System.Windows.Forms.Padding(7);
@@ -916,7 +837,7 @@ namespace SoundSwitch.UI.Forms
             // 
             gitHubHelpLinkLabel.Anchor = System.Windows.Forms.AnchorStyles.Left;
             gitHubHelpLinkLabel.AutoSize = true;
-            gitHubHelpLinkLabel.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
+            gitHubHelpLinkLabel.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)0));
             gitHubHelpLinkLabel.Location = new System.Drawing.Point(164, 304);
             gitHubHelpLinkLabel.Name = "gitHubHelpLinkLabel";
             gitHubHelpLinkLabel.Size = new System.Drawing.Size(120, 21);
@@ -929,7 +850,7 @@ namespace SoundSwitch.UI.Forms
             // appNameLabel
             // 
             appNameLabel.AutoSize = true;
-            appNameLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
+            appNameLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)0));
             appNameLabel.Location = new System.Drawing.Point(153, 50);
             appNameLabel.Name = "appNameLabel";
             appNameLabel.Size = new System.Drawing.Size(184, 31);
@@ -940,7 +861,7 @@ namespace SoundSwitch.UI.Forms
             // 
             discordCommunityLinkLabel.Anchor = System.Windows.Forms.AnchorStyles.Left;
             discordCommunityLinkLabel.AutoSize = true;
-            discordCommunityLinkLabel.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
+            discordCommunityLinkLabel.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)0));
             discordCommunityLinkLabel.Location = new System.Drawing.Point(164, 356);
             discordCommunityLinkLabel.Name = "discordCommunityLinkLabel";
             discordCommunityLinkLabel.Size = new System.Drawing.Size(149, 21);
@@ -952,7 +873,7 @@ namespace SoundSwitch.UI.Forms
             // 
             // donatePictureBox
             // 
-            donatePictureBox.Image = Properties.Resources.Heart32;
+            donatePictureBox.Image = global::SoundSwitch.Properties.Resources.Heart32;
             donatePictureBox.Location = new System.Drawing.Point(112, 396);
             donatePictureBox.Name = "donatePictureBox";
             donatePictureBox.Padding = new System.Windows.Forms.Padding(7);
@@ -967,11 +888,11 @@ namespace SoundSwitch.UI.Forms
             // 
             // hotKeyCheckBox
             // 
-            hotKeyCheckBox.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
+            hotKeyCheckBox.Anchor = ((System.Windows.Forms.AnchorStyles)(System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left));
             hotKeyCheckBox.AutoSize = true;
-            hotKeyCheckBox.Location = new System.Drawing.Point(163, 522);
+            hotKeyCheckBox.Location = new System.Drawing.Point(163, 517);
             hotKeyCheckBox.Name = "hotKeyCheckBox";
-            hotKeyCheckBox.Size = new System.Drawing.Size(100, 19);
+            hotKeyCheckBox.Size = new System.Drawing.Size(121, 24);
             hotKeyCheckBox.TabIndex = 20;
             hotKeyCheckBox.Text = "Enable hotkey";
             hotKeyCheckBox.UseVisualStyleBackColor = true;
@@ -979,42 +900,42 @@ namespace SoundSwitch.UI.Forms
             // 
             // hotKeyControl
             // 
-            hotKeyControl.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
+            hotKeyControl.Anchor = ((System.Windows.Forms.AnchorStyles)(System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left));
             hotKeyControl.Location = new System.Drawing.Point(19, 519);
             hotKeyControl.Name = "hotKeyControl";
-            hotKeyControl.Size = new System.Drawing.Size(138, 23);
+            hotKeyControl.Size = new System.Drawing.Size(138, 27);
             hotKeyControl.TabIndex = 21;
             hotKeyControl.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             hotKeyControl.HotKeyChanged += HotKeyControl_HotKeyChanged;
             // 
             // toggleMuteLabel
             // 
-            toggleMuteLabel.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
+            toggleMuteLabel.Anchor = ((System.Windows.Forms.AnchorStyles)(System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left));
             toggleMuteLabel.AutoSize = true;
             toggleMuteLabel.Location = new System.Drawing.Point(330, 500);
             toggleMuteLabel.Name = "toggleMuteLabel";
-            toggleMuteLabel.Size = new System.Drawing.Size(73, 15);
+            toggleMuteLabel.Size = new System.Drawing.Size(93, 20);
             toggleMuteLabel.TabIndex = 22;
             toggleMuteLabel.Text = "Toggle mute";
             toggleMuteLabel.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // muteHotKey
             // 
-            muteHotKey.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
+            muteHotKey.Anchor = ((System.Windows.Forms.AnchorStyles)(System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left));
             muteHotKey.Location = new System.Drawing.Point(330, 519);
             muteHotKey.Name = "muteHotKey";
-            muteHotKey.Size = new System.Drawing.Size(138, 23);
+            muteHotKey.Size = new System.Drawing.Size(138, 27);
             muteHotKey.TabIndex = 24;
             muteHotKey.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             muteHotKey.HotKeyChanged += HotKeyControl_HotKeyChanged;
             // 
             // muteHotKeyCheckBox
             // 
-            muteHotKeyCheckBox.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
+            muteHotKeyCheckBox.Anchor = ((System.Windows.Forms.AnchorStyles)(System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left));
             muteHotKeyCheckBox.AutoSize = true;
-            muteHotKeyCheckBox.Location = new System.Drawing.Point(474, 522);
+            muteHotKeyCheckBox.Location = new System.Drawing.Point(474, 517);
             muteHotKeyCheckBox.Name = "muteHotKeyCheckBox";
-            muteHotKeyCheckBox.Size = new System.Drawing.Size(100, 19);
+            muteHotKeyCheckBox.Size = new System.Drawing.Size(121, 24);
             muteHotKeyCheckBox.TabIndex = 23;
             muteHotKeyCheckBox.Text = "Enable hotkey";
             muteHotKeyCheckBox.UseVisualStyleBackColor = true;
@@ -1022,11 +943,11 @@ namespace SoundSwitch.UI.Forms
             // 
             // switchDeviceLabel
             // 
-            switchDeviceLabel.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
+            switchDeviceLabel.Anchor = ((System.Windows.Forms.AnchorStyles)(System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left));
             switchDeviceLabel.AutoSize = true;
             switchDeviceLabel.Location = new System.Drawing.Point(19, 500);
             switchDeviceLabel.Name = "switchDeviceLabel";
-            switchDeviceLabel.Size = new System.Drawing.Size(79, 15);
+            switchDeviceLabel.Size = new System.Drawing.Size(99, 20);
             switchDeviceLabel.TabIndex = 25;
             switchDeviceLabel.Text = "Switch device";
             switchDeviceLabel.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -1046,7 +967,6 @@ namespace SoundSwitch.UI.Forms
             Controls.Add(tabControl);
             Controls.Add(closeButton);
             MinimumSize = new System.Drawing.Size(795, 560);
-            Name = "SettingsForm";
             Text = "Settings";
             tabControl.ResumeLayout(false);
             playbackTabPage.ResumeLayout(false);
@@ -1059,8 +979,6 @@ namespace SoundSwitch.UI.Forms
             bannerGroupBox.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)onScreenUpDown).EndInit();
             languageGroupBox.ResumeLayout(false);
-            updateSettingsGroupBox.ResumeLayout(false);
-            updateSettingsGroupBox.PerformLayout();
             audioSettingsGroupBox.ResumeLayout(false);
             audioSettingsGroupBox.PerformLayout();
             basicSettingsGroupBox.ResumeLayout(false);
@@ -1094,7 +1012,6 @@ namespace SoundSwitch.UI.Forms
         private System.Windows.Forms.CheckBox hotKeyCheckBox;
         private System.Windows.Forms.ComboBox iconChangeChoicesComboBox;
         private System.Windows.Forms.Label iconChangeLabel;
-        private System.Windows.Forms.CheckBox includeBetaVersionsCheckBox;
         private System.Windows.Forms.ComboBox languageComboBox;
         private System.Windows.Forms.GroupBox languageGroupBox;
         private System.Windows.Forms.ComboBox notificationComboBox;
@@ -1113,15 +1030,10 @@ namespace SoundSwitch.UI.Forms
         private System.Windows.Forms.TabPage profileTabPage;
         private System.Windows.Forms.ComboBox tooltipInfoComboBox;
         private System.Windows.Forms.Label tooltipOnHoverLabel;
-        private System.Windows.Forms.RadioButton updateNeverRadioButton;
-        private System.Windows.Forms.RadioButton updateNotifyRadioButton;
-        private System.Windows.Forms.GroupBox updateSettingsGroupBox;
-        private System.Windows.Forms.RadioButton updateSilentRadioButton;
         private System.Windows.Forms.CheckBox usePrimaryScreenCheckbox;
         private System.Windows.Forms.Label toggleMuteLabel;
         private Component.HotKeyTextBox muteHotKey;
         private System.Windows.Forms.CheckBox muteHotKeyCheckBox;
-        private System.Windows.Forms.CheckBox telemetryCheckbox;
         private System.Windows.Forms.CheckBox quickMenuCheckbox;
         private System.Windows.Forms.CheckBox keepVolumeCheckbox;
         private System.Windows.Forms.GroupBox notificationsGroupBox;

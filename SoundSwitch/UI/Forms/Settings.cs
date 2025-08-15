@@ -43,7 +43,6 @@ using SoundSwitch.Framework.TrayIcon.IconChanger;
 using SoundSwitch.Framework.TrayIcon.IconDoubleClick;
 using SoundSwitch.Framework.TrayIcon.TooltipInfoManager;
 using SoundSwitch.Framework.TrayIcon.TooltipInfoManager.TootipInfo;
-using SoundSwitch.Framework.Updater;
 using SoundSwitch.Framework.WinApi.Keyboard;
 using SoundSwitch.Localization;
 using SoundSwitch.Localization.Factory;
@@ -157,30 +156,7 @@ public sealed partial class SettingsForm : Form
         DeleteSoundButton_Visible(supportCustomSound);
         new ToolTip().SetToolTip(deleteSoundButton, SettingsStrings.disableCustomSound_tooltip);
 
-        // Settings - Update
-        includeBetaVersionsCheckBox.Checked = AppModel.Instance.IncludeBetaVersions;
-
-        switch (AppModel.Instance.UpdateMode)
-        {
-            case UpdateMode.Silent:
-                updateSilentRadioButton.Checked = true;
-                break;
-            case UpdateMode.Notify:
-                updateNotifyRadioButton.Checked = true;
-                break;
-            case UpdateMode.Never:
-                updateNeverRadioButton.Checked = true;
-                break;
-            default:
-                throw new ArgumentOutOfRangeException();
-        }
-
-        new ToolTip().SetToolTip(updateSilentRadioButton, SettingsStrings.updateInstallAutomatically_tooltip);
-        new ToolTip().SetToolTip(updateNotifyRadioButton, SettingsStrings.updateNotify_tooltip);
-        new ToolTip().SetToolTip(updateNeverRadioButton, SettingsStrings.updateNever_tooltip);
-
-        new ToolTip().SetToolTip(includeBetaVersionsCheckBox, SettingsStrings.updateIncludeBetaVersions_tooltip);
-
+        
         // Settings - Language
         new LanguageFactory().ConfigureListControl(languageComboBox);
         languageComboBox.SelectedValue = AppModel.Instance.Language;
@@ -188,10 +164,7 @@ public sealed partial class SettingsForm : Form
         muteHotKey.Visible = false;
         muteHotKeyCheckBox.Visible = false;
         toggleMuteLabel.Visible = false;
-
-        telemetryCheckbox.DataBindings.Add(nameof(CheckBox.Checked), AppModel.Instance, nameof(AppModel.Telemetry), false, DataSourceUpdateMode.OnPropertyChanged);
-        new ToolTip().SetToolTip(telemetryCheckbox, SettingsStrings.telemetry_tooltip);
-
+        
         PopulateSettings();
 
         _loaded = true;
@@ -341,14 +314,6 @@ public sealed partial class SettingsForm : Form
         addProfileButton.Text = SettingsStrings.buttonAdd;
         deleteProfileButton.Text = SettingsStrings.buttonDelete;
         editProfileButton.Text = SettingsStrings.buttonEdit;
-
-        // Settings - Update
-        updateSettingsGroupBox.Text = SettingsStrings.updateSettings;
-        updateSilentRadioButton.Text = SettingsStrings.updateInstallAutomatically;
-        updateNotifyRadioButton.Text = SettingsStrings.updateNotify;
-        updateNeverRadioButton.Text = SettingsStrings.updateNever;
-        includeBetaVersionsCheckBox.Text = SettingsStrings.updateIncludeBetaVersions;
-        telemetryCheckbox.Text = SettingsStrings.telemetry;
 
         // Settings - Language
         languageGroupBox.Text = SettingsStrings.language;
@@ -736,33 +701,6 @@ public sealed partial class SettingsForm : Form
         {
             DeviceCyclerManager.CurrentCycler = selectedItem.Enum;
         });
-    }
-
-    #endregion
-
-    #region Update Settings
-
-    private void UpdateSilentRadioButton_CheckedChanged(object sender, EventArgs e)
-    {
-        if (updateSilentRadioButton.Checked)
-            AppModel.Instance.UpdateMode = UpdateMode.Silent;
-    }
-
-    private void UpdateNotifyRadioButton_CheckedChanged(object sender, EventArgs e)
-    {
-        if (updateNotifyRadioButton.Checked)
-            AppModel.Instance.UpdateMode = UpdateMode.Notify;
-    }
-
-    private void UpdateNeverRadioButton_CheckedChanged(object sender, EventArgs e)
-    {
-        if (updateNeverRadioButton.Checked)
-            AppModel.Instance.UpdateMode = UpdateMode.Never;
-    }
-
-    private void BetaVersionCheckbox_CheckedChanged(object sender, EventArgs e)
-    {
-        AppModel.Instance.IncludeBetaVersions = includeBetaVersionsCheckBox.Checked;
     }
 
     #endregion

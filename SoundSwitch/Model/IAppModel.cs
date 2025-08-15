@@ -25,7 +25,6 @@ using SoundSwitch.Framework.Banner.MicrophoneMute;
 using SoundSwitch.Framework.NotificationManager;
 using SoundSwitch.Framework.Profile;
 using SoundSwitch.Framework.TrayIcon.IconDoubleClick;
-using SoundSwitch.Framework.Updater;
 using SoundSwitch.Framework.WinApi.Keyboard;
 using SoundSwitch.Localization.Factory;
 using SoundSwitch.UI.Component;
@@ -82,20 +81,10 @@ public interface IAppModel : IDisposable
     IAudioDeviceLister AudioDeviceLister { get; }
 
     /// <summary>
-    /// Beta or Stable channel.
-    /// </summary>
-    bool IncludeBetaVersions { get; set; }
-
-    /// <summary>
     /// The sound to be played for a Custom notification.
     /// <exception cref="CachedSoundFileNotExistsException">Sound file doesn't exists or not set.</exception>
     /// </summary>
     CachedSound CustomNotificationSound { get; set; }
-
-    /// <summary>
-    /// Specifies how the application searches for updates and installs them.
-    /// </summary>
-    UpdateMode UpdateMode { get; set; }
 
     /// <summary>
     /// The language of the application.
@@ -116,8 +105,7 @@ public interface IAppModel : IDisposable
     /// Manage the profile in the application
     /// </summary>
     ProfileManager ProfileManager { get; }
-
-    bool Telemetry { get; set; }
+    
     bool QuickMenuEnabled { get; set; }
     bool KeepVolumeEnabled { get; set; }
 
@@ -167,11 +155,6 @@ public interface IAppModel : IDisposable
     ///     If an exception happened in the <see cref="IAppModel" />
     /// </summary>
     event EventHandler<ExceptionEvent> ErrorTriggered;
-
-    /// <summary>
-    ///     The update checker found a newer release than the installed version.
-    /// </summary>
-    event EventHandler<NewReleaseAvailableEvent> NewVersionReleased;
 
     /// <summary>
     /// If the NotificationSettings has been modified
@@ -255,17 +238,7 @@ public interface IAppModel : IDisposable
     (string DeviceName, bool IsMuted)? SetMicrophoneMuteState(bool muteState);
 
     #endregion
-
-    /// <summary>
-    /// Triggered when the update mode has been changed
-    /// </summary>
-    event EventHandler<UpdateMode> UpdateModeChanged;
-
-    /// <summary>
-    /// For the app to check for update
-    /// </summary>
-    void CheckForUpdate();
-
+    
     /// <summary>
     /// Toggles the mute state of the microphone
     /// </summary>

@@ -20,8 +20,6 @@ using SoundSwitch.Framework.Audio;
 using SoundSwitch.Framework.Banner.BannerPosition;
 using SoundSwitch.Framework.Banner.MicrophoneMute;
 using SoundSwitch.Framework.NotificationManager;
-using SoundSwitch.Framework.Updater;
-using SoundSwitch.Framework.Updater.Releases;
 
 namespace SoundSwitch.Model;
 
@@ -64,12 +62,6 @@ public class CustomSoundChangedEvent(CachedSound prevSound, CachedSound newSound
 {
     public CachedSound PrevSound { get; } = prevSound;
     public CachedSound NewSound { get; } = newSound;
-}
-
-public class NewReleaseAvailableEvent(AppRelease appRelease, UpdateMode updateMode)
-    : UpdateChecker.NewReleaseEvent(appRelease)
-{
-    public UpdateMode UpdateMode { get; } = updateMode;
 }
 
 public class DeviceDefaultChangedEvent(DeviceFullInfo device, Role role)

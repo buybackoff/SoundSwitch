@@ -53,7 +53,6 @@
     <PackageReference Include="NuGet.Versioning" />
     <PackageReference Include="Polly.Core" />
     <PackageReference Include="RailSharp" />
-    <PackageReference Include="Sentry.Serilog" />
     <PackageReference Include="Serilog" />
     <PackageReference Include="Serilog.Enrichers.Environment" />
     <PackageReference Include="Serilog.Exceptions" />
@@ -91,11 +90,6 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>TrayIconStrings.resx</DependentUpon>
     </Compile>
-    <Compile Update="Localization\UpdateDownloadStrings.Designer.cs">
-      <DesignTime>True</DesignTime>
-      <AutoGen>True</AutoGen>
-      <DependentUpon>UpdateDownloadStrings.resx</DependentUpon>
-    </Compile>
     <Compile Update="Properties\Resources.Designer.cs">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
@@ -115,14 +109,14 @@
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>TrayIconStrings.Designer.cs</LastGenOutput>
     </EmbeddedResource>
-    <EmbeddedResource Update="Localization\UpdateDownloadStrings.resx">
-      <Generator>ResXFileCodeGenerator</Generator>
-      <LastGenOutput>UpdateDownloadStrings.Designer.cs</LastGenOutput>
-    </EmbeddedResource>
     <EmbeddedResource Update="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
+    <EmbeddedResource Remove="Framework\Updater\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="Framework\Updater\**" />
   </ItemGroup>
   <PropertyGroup>
     <ApplicationIcon>Resources\Switch-SoundWave.ico</ApplicationIcon>

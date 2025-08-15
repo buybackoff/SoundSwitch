@@ -24,8 +24,6 @@ using SoundSwitch.Framework.Profile;
 using SoundSwitch.Framework.TrayIcon.IconChanger;
 using SoundSwitch.Framework.TrayIcon.IconDoubleClick;
 using SoundSwitch.Framework.TrayIcon.TooltipInfoManager.TootipInfo;
-using SoundSwitch.Framework.Updater;
-using SoundSwitch.Framework.Updater.Remind;
 using SoundSwitch.Framework.WinApi.Keyboard;
 using SoundSwitch.Localization.Factory;
 
@@ -51,7 +49,7 @@ public interface ISoundSwitchConfiguration : IConfiguration
     BannerPositionEnum BannerPosition { get; set; }
     bool IncludeBetaVersions { get; set; }
     string CustomNotificationFilePath { get; set; }
-    UpdateMode UpdateMode { get; set; }
+
     Language Language { get; set; }
     TooltipInfoTypeEnum TooltipInfo { get; set; }
     DeviceCyclerTypeEnum CyclerType { get; set; }
@@ -74,24 +72,11 @@ public interface ISoundSwitchConfiguration : IConfiguration
     DateTime LastDonationNagTime { get; set; }
     TimeSpan TimeBetweenDonateNag { get; set; }
     HotKey MuteRecordingHotKey { get; set; }
-
-    /// <summary>
-    /// Unique ID assigned at installation
-    /// </summary>
-    Guid UniqueInstallationId { get; set; }
-
-    [CanBeNull]
-    ReleasePostponed Postponed { get; set; }
-
+    
     /// <summary>
     /// Fields of the config that got migrated
     /// </summary>
     HashSet<string> MigratedFields { get; }
-
-    /// <summary>
-    /// Is telemetry enabled
-    /// </summary>
-    bool Telemetry { get; set; }
 
     /// <summary>
     /// Is the quick menu showed when using a hotkey

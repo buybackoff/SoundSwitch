@@ -31,8 +31,6 @@ using SoundSwitch.Framework.Profile.Trigger;
 using SoundSwitch.Framework.TrayIcon.IconChanger;
 using SoundSwitch.Framework.TrayIcon.IconDoubleClick;
 using SoundSwitch.Framework.TrayIcon.TooltipInfoManager.TootipInfo;
-using SoundSwitch.Framework.Updater;
-using SoundSwitch.Framework.Updater.Remind;
 using SoundSwitch.Framework.WinApi.Keyboard;
 using SoundSwitch.Localization.Factory;
 
@@ -63,13 +61,7 @@ public class SoundSwitchConfiguration : ISoundSwitchConfiguration
 
     // Update Settings
     public uint UpdateCheckInterval { get; set; } = 3600 * 24; // 24 hours
-    public UpdateMode UpdateMode { get; set; } = UpdateMode.Notify;
     public bool IncludeBetaVersions { get; set; } = false;
-
-    /// <summary>
-    /// Is telemetry enabled
-    /// </summary>
-    public bool Telemetry { get; set; } = true;
 
     // Language Settings
     public Language Language { get; set; } = new LanguageFactory().GetWindowsLanguage();
@@ -105,13 +97,10 @@ public class SoundSwitchConfiguration : ISoundSwitchConfiguration
 
     [Obsolete]
     public bool KeepSystrayIcon { get; set; }
-
     
     [Obsolete]
     public HashSet<ProfileSetting> ProfileSettings { get; set; } = new();
-
-    public ReleasePostponed Postponed { get; set; }
-
+    
     /// <summary>
     /// Fields of the config that got migrated
     /// </summary>

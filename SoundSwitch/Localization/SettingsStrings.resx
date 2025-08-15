@@ -473,12 +473,6 @@ Restore the state of the system when the application is closed.</value>
   <data name="profile.error.deviceChanged" xml:space="preserve">
     <value>You can only have one forced profile.</value>
   </data>
-  <data name="telemetry" xml:space="preserve">
-    <value>Telemetry</value>
-  </data>
-  <data name="telemetry.tooltip" xml:space="preserve">
-    <value>Gather anonymously which version of SoundSwitch is in use. Only shared with the developer of SoundSwitch.</value>
-  </data>
   <data name="quickMenu" xml:space="preserve">
     <value>Quick Menu on hotkey</value>
   </data>

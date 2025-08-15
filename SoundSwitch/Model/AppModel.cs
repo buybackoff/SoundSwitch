@@ -38,8 +38,6 @@ using SoundSwitch.Framework.Profile;
 using SoundSwitch.Framework.Profile.Trigger;
 using SoundSwitch.Framework.Threading;
 using SoundSwitch.Framework.TrayIcon.IconDoubleClick;
-using SoundSwitch.Framework.Updater;
-using SoundSwitch.Framework.Updater.Job;
 using SoundSwitch.Framework.WinApi;
 using SoundSwitch.Framework.WinApi.Keyboard;
 using SoundSwitch.Localization;
@@ -52,7 +50,6 @@ public class AppModel : IAppModel
 {
     private bool _initialized;
     private readonly NotificationManager _notificationManager;
-    private UpdateChecker _updateChecker;
     private DeviceCollection<DeviceInfo> _selectedDevices;
     private readonly BannerPositionFactory _bannerPositionFactory = new();
 
@@ -63,7 +60,6 @@ public class AppModel : IAppModel
         _deviceCyclerManager = new DeviceCyclerManager();
         _selectedDevices = null;
         _microphoneMuteToggler = new MicrophoneMuteToggler(AudioSwitcher.Instance);
-        _updateScheduler = new LimitedConcurrencyLevelTaskScheduler(1);
     }
 
     public static IAppModel Instance { get; } = new AppModel();
@@ -71,7 +67,6 @@ public class AppModel : IAppModel
     private CachedSound _customNotificationCachedSound;
     private readonly DeviceCyclerManager _deviceCyclerManager;
     private readonly MicrophoneMuteToggler _microphoneMuteToggler;
-    private readonly LimitedConcurrencyLevelTaskScheduler _updateScheduler;
 
     public ProfileManager ProfileManager { get; private set; }
 
@@ -191,35 +186,6 @@ public class AppModel : IAppModel
         }
     }
 
-    /// <summary>
-    /// Beta or Stable channel.
-    /// </summary>
-    public bool IncludeBetaVersions
-    {
-        get => AppConfigs.Configuration.IncludeBetaVersions;
-        set
-        {
-            if (value != IncludeBetaVersions && _updateChecker != null)
-            {
-                _updateChecker.Beta = value;
-                CheckForUpdate();
-            }
-
-            AppConfigs.Configuration.IncludeBetaVersions = value;
-            AppConfigs.Configuration.Save();
-        }
-    }
-
-    public bool Telemetry
-    {
-        get => AppConfigs.Configuration.Telemetry;
-        set
-        {
-            AppConfigs.Configuration.Telemetry = value;
-            AppConfigs.Configuration.Save();
-        }
-    }
-
     public bool QuickMenuEnabled
     {
         get => AppConfigs.Configuration.QuickMenuEnabled;
@@ -263,26 +229,6 @@ public class AppModel : IAppModel
         set
         {
             AppConfigs.Configuration.ChangeCommunications = value;
-            AppConfigs.Configuration.Save();
-        }
-    }
-
-    public UpdateMode UpdateMode
-    {
-        get => AppConfigs.Configuration.UpdateMode;
-        set
-        {
-            if (value != AppConfigs.Configuration.UpdateMode)
-            {
-                if (value != UpdateMode.Never)
-                {
-                    CheckForUpdate();
-                }
-
-                UpdateModeChanged?.Invoke(this, value);
-            }
-
-            AppConfigs.Configuration.UpdateMode = value;
             AppConfigs.Configuration.Save();
         }
     }
@@ -343,7 +289,6 @@ public class AppModel : IAppModel
     public event EventHandler<NotificationSettingsUpdatedEvent> NotificationSettingsChanged;
     public event EventHandler<BannerDataChangedEvent> BannerSettingsChanged;
     public event EventHandler<CustomSoundChangedEvent> CustomSoundChanged;
-    public event EventHandler<UpdateMode> UpdateModeChanged;
 
     #endregion
 
@@ -428,11 +373,13 @@ public class AppModel : IAppModel
 
                 return Result.Success();
             });
-        InitUpdateChecker();
+
+        SetMicrophoneMuteState(false);
+        SetMicrophoneMuteState(true);
+        
         _initialized = true;
     }
-
-
+    
     /// <summary>
     /// Handles microphone mute state changes and triggers appropriate notifications
     /// </summary>
@@ -445,36 +392,9 @@ public class AppModel : IAppModel
         // Notify about the mute state change
         _notificationManager.NotifyMuteChanged(payload.Device.Id, payload.Device.FriendlyName, payload.IsMuted);
     }
-
-
-    private void InitUpdateChecker()
-    {
-#if DEBUG
-        const string url = "https://www.aaflalo.me/api.json";
-#else
-            const string url = "https://api.github.com/repos/Belphemur/SoundSwitch/releases";
-#endif
-        _updateChecker = new UpdateChecker(new Uri(url), AppConfigs.Configuration.IncludeBetaVersions);
-
-        _updateChecker.UpdateAvailable += (sender, @event) => NewVersionReleased?.Invoke(this,
-            new NewReleaseAvailableEvent(@event.AppRelease, AppConfigs.Configuration.UpdateMode));
-
-
-        JobScheduler.Instance.ScheduleJob(new CheckForUpdateRecurringJob(_updateChecker), CancellationToken.None, _updateScheduler);
-        Log.Information("Update checker initiated");
-    }
-
-    /// <summary>
-    /// For the app to check for update
-    /// </summary>
-    public void CheckForUpdate()
-    {
-        JobScheduler.Instance.ScheduleJob(new CheckForUpdateOnceJob(_updateChecker), CancellationToken.None, _updateScheduler);
-    }
-
+    
     public event EventHandler<DeviceListChanged> SelectedDeviceChanged;
     public event EventHandler<ExceptionEvent> ErrorTriggered;
-    public event EventHandler<NewReleaseAvailableEvent> NewVersionReleased;
 
     public event EventHandler<DeviceDefaultChangedEvent> DefaultDeviceChanged;
 

@@ -34,9 +34,6 @@ using SoundSwitch.Framework.Profile.UI;
 using SoundSwitch.Framework.TrayIcon.IconChanger;
 using SoundSwitch.Framework.TrayIcon.IconDoubleClick;
 using SoundSwitch.Framework.TrayIcon.TooltipInfoManager;
-using SoundSwitch.Framework.Updater;
-using SoundSwitch.Framework.Updater.Releases;
-using SoundSwitch.Framework.Updater.Remind;
 using SoundSwitch.Localization;
 using SoundSwitch.Localization.Factory;
 using SoundSwitch.Model;
@@ -63,7 +60,6 @@ public sealed class TrayIcon : IDisposable
 
     private readonly ContextMenuStrip _selectionMenu = new();
     private readonly ContextMenuStrip _settingsMenu = new();
-    private readonly PostponeService _postponeService = new();
 
     private readonly SynchronizationContext _context =
         SynchronizationContext.Current ?? new SynchronizationContext();
@@ -78,10 +74,8 @@ public sealed class TrayIcon : IDisposable
     private readonly ProfileTrayIconBuilder _profileTrayIconBuilder;
     private readonly IconDoubleClickFactory _iconDoubleClickFactory = new();
 
-    private ToolStripMenuItem _updateMenuItem;
     private TimerForm _animationTimer;
     private SettingsForm _settingsForm;
-    private readonly Lazy<UpdateDownloadForm> _updateDownloadForm;
     private readonly MethodInfo? _showContextMenu;
 
     private bool _inDoubleClick;
@@ -93,13 +87,7 @@ public sealed class TrayIcon : IDisposable
     {
         _clickTimer = new TimerForm { Interval = SystemInformation.DoubleClickTime };
         _clickTimer.Tick += NotifyIcon_MouseClick;
-
-        _updateDownloadForm = new Lazy<UpdateDownloadForm>(() =>
-        {
-            UpdateDownloadForm form = null;
-            _context.Send(_ => { form = new UpdateDownloadForm(); }, null);
-            return form;
-        });
+        
         //Localization
         var rightToLeft = new LanguageFactory().Get(AppModel.Instance.Language).IsRightToLeft ? RightToLeft.Yes : RightToLeft.No;
         _selectionMenu.RightToLeft = rightToLeft;
@@ -110,7 +98,6 @@ public sealed class TrayIcon : IDisposable
         _tooltipInfoManager = new TooltipInfoManager(NotifyIcon);
         _profileTrayIconBuilder = new ProfileTrayIconBuilder();
 
-        SetUpdateMenuItem(AppConfigs.Configuration.UpdateMode);
         NotifyIcon.ContextMenuStrip = _settingsMenu;
 
         PopulateSettingsMenu();
@@ -159,36 +146,20 @@ public sealed class TrayIcon : IDisposable
         // Clear double click watcher and timer
         _inDoubleClick = false;
         _clickTimer.Stop();
-
-        if (_updateMenuItem.Tag != null && !_postponeService.ShouldPostpone((AppRelease)_updateMenuItem.Tag))
-        {
-            OnUpdateClick(sender, e);
-            return;
-        }
-
+        
         UpdateDeviceSelectionList();
         NotifyIcon.ContextMenuStrip = _selectionMenu;
         _showContextMenu.Invoke(NotifyIcon, null);
 
         NotifyIcon.ContextMenuStrip = _settingsMenu;
     }
-
-
-    private void SetUpdateMenuItem(UpdateMode mode)
-    {
-        _updateMenuItem = new ToolStripMenuItem(mode == UpdateMode.Never ? TrayIconStrings.forceCheckForUpdate : TrayIconStrings.noUpdate, ResourceUpdateBitmap, OnUpdateClick);
-    }
-
+    
     public void Dispose()
     {
         _selectionMenu.Dispose();
         _settingsMenu.Dispose();
         NotifyIcon.Icon?.Dispose();
-
         NotifyIcon.Dispose();
-        _updateMenuItem.Dispose();
-        if (_updateDownloadForm.IsValueCreated)
-            _updateDownloadForm.Value.Dispose();
     }
 
     public void ReplaceIcon(Icon newIcon)
@@ -214,10 +185,6 @@ public sealed class TrayIcon : IDisposable
         var applicationDirectory = Path.GetDirectoryName(ApplicationPath.Executable);
         Debug.Assert(applicationDirectory != null, "applicationDirectory != null");
         _settingsMenu.Items.Clear();
-        _settingsMenu.Items.Add(Application.ProductName + ' ' + AssemblyUtils.GetReleaseState() + " (" + Application.ProductVersion + ")", SoundSwitchLogoIcon.ToBitmap(),
-            (sender, e) => new About().Show());
-        _settingsMenu.Items.Add(_updateMenuItem);
-        _settingsMenu.Items.Add(new ToolStripSeparator());
         _settingsMenu.Items.Add(TrayIconStrings.playbackDevices, ResourcePlaybackDevicesBitmap,
             (sender, e) => { Process.Start(new ProcessStartInfo("control", "mmsys.cpl sounds")); });
         _settingsMenu.Items.Add(TrayIconStrings.volumeMixer, ResourceMixerBitmap,
@@ -227,35 +194,9 @@ public sealed class TrayIcon : IDisposable
         _settingsMenu.Items.Add(TrayIconStrings.settings, ResourceSettingsSmallBitmap,
             (sender, e) => ShowSettings());
         _settingsMenu.Items.Add(new ToolStripSeparator());
-        _settingsMenu.Items.Add(TrayIconStrings.help, ResourceGitHubHelpBitmap,
-            SettingsForm.GitHubHelpLink);
-        _settingsMenu.Items.Add(TrayIconStrings.community, ResourceDiscordCommunityBitmap,
-            SettingsForm.DiscordCommunityLink);
-        _settingsMenu.Items.Add(TrayIconStrings.donate, ResourceDonateBitmap,
-            SettingsForm.DonateLink);
-        _settingsMenu.Items.Add(new ToolStripSeparator());
         _settingsMenu.Items.Add(TrayIconStrings.quit, ResourceExitBitmap, (sender, e) => Application.Exit());
 
         RoundedCorner.RoundCorner(_settingsMenu.Handle, RoundedCorner.DWM_WINDOW_CORNER_PREFERENCE.DWMWCP_ROUND);
-    }
-
-    private void OnUpdateClick(object sender, EventArgs eventArgs)
-    {
-        if (_updateMenuItem.Tag == null)
-        {
-            AppModel.Instance.CheckForUpdate();
-            return;
-        }
-
-        if (_updateDownloadForm.Value.Visible)
-        {
-            _updateDownloadForm.Value.Focus();
-            return;
-        }
-
-        StopAnimationIconUpdate();
-        NotifyIcon.BalloonTipClicked -= OnUpdateClick;
-        _context.Send(_ => { _updateDownloadForm.Value.DownloadRelease((AppRelease)_updateMenuItem.Tag); }, null);
     }
 
     private void SetEventHandlers()
@@ -277,76 +218,10 @@ public sealed class TrayIcon : IDisposable
             var iconChanger = new IconChangerFactory().Get(AppConfigs.Configuration.SwitchIcon);
             iconChanger.ChangeIcon(this, audioChangeEvent.Device, (ERole)audioChangeEvent.Role);
         };
-        AppModel.Instance.NewVersionReleased += (sender, @event) =>
-        {
-            switch (@event.UpdateMode)
-            {
-                case UpdateMode.Never:
-                    _context.Send(_ => _updateDownloadForm.Value.DownloadRelease(@event.AppRelease), null);
-                    break;
-                case UpdateMode.Notify:
-                    _context.Send(_ => { NewReleaseAvailable(sender, @event); }, null);
-                    break;
-            }
-        };
-        AppModel.Instance.UpdateModeChanged += (_, mode) =>
-        {
-            SetUpdateMenuItem(mode);
-            PopulateSettingsMenu();
-        };
+        
         NotifyIcon.MouseMove += (sender, args) => { _tooltipInfoManager.SetIconText(); };
     }
-
-    private void NewReleaseAvailable(object sender, UpdateChecker.NewReleaseEvent newReleaseEvent)
-    {
-        _updateMenuItem.Text = string.Format(TrayIconStrings.updateAvailable, newReleaseEvent.AppRelease.ReleaseVersion);
-        if (_postponeService.ShouldPostpone(newReleaseEvent.AppRelease))
-        {
-            Log.Information("Release {release} has been postponed", newReleaseEvent.AppRelease);
-            return;
-        }
-
-        _updateMenuItem.Tag = newReleaseEvent.AppRelease;
-        StartAnimationIconUpdate();
-        NotifyIcon.BalloonTipClicked += OnUpdateClick;
-        NotifyIcon.ShowBalloonTip(3000, string.Format(TrayIconStrings.versionAvailable, newReleaseEvent.AppRelease.ReleaseVersion), newReleaseEvent.AppRelease.Name + '\n' + TrayIconStrings.clickToUpdate,
-            ToolTipIcon.Info);
-    }
-
-    /// <summary>
-    /// Make the icon flicker between default Icon and Update icon
-    /// Used to notify the user of an update
-    /// </summary>
-    private void StartAnimationIconUpdate()
-    {
-        if (_animationTimer == null)
-        {
-            _animationTimer = new TimerForm() { Interval = 1000 };
-            var tick = 0;
-            _animationTimer.Tick += (sender, args) =>
-            {
-                ReplaceIcon(tick == 0
-                    ? SoundSwitchLogoIcon
-                    : ResourceUpdateIconBitmap);
-                tick = ++tick % 2;
-            };
-        }
-
-        _animationTimer.Start();
-    }
-
-    /// <summary>
-    /// Stop the animation of the Icon and reset the icon
-    /// </summary>
-    private void StopAnimationIconUpdate()
-    {
-        if (_animationTimer == null)
-            return;
-
-        _animationTimer.Stop();
-        UpdateIcon();
-    }
-
+    
     public void ShowSettings()
     {
         _context.Send(state =>

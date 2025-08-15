@@ -13,7 +13,6 @@ public static class LoggerConfigurator
 {
     public static void ConfigureLogger()
     {
-        const string sentryTemplate = "{Message}\n{Properties}";
         const string outputTemplate = "[{Timestamp:HH:mm:ss.fff} {Level:u3}]]{Properties} {Message}(at {Caller}){NewLine}{Exception}";
         Log.Logger = new LoggerConfiguration()
 #if RELEASE
@@ -30,13 +29,6 @@ public static class LoggerConfigurator
                 rollingInterval: RollingInterval.Day, retainedFileCountLimit: 3,
                 flushToDiskInterval: TimeSpan.FromMinutes(5),
                 outputTemplate: outputTemplate)
-            .WriteTo.Sentry(o =>
-            {
-                o.InitializeSdk = false;
-                o.MinimumBreadcrumbLevel = LogEventLevel.Debug;
-                o.MinimumEventLevel = LogEventLevel.Error;
-                o.TextFormatter = new MessageTemplateTextFormatter(sentryTemplate);
-            })
             .CreateLogger();
         var listener = new SerilogTraceListener.SerilogTraceListener();
         Trace.Listeners.Add(listener);

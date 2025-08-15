@@ -19,7 +19,6 @@ using System.Runtime.InteropServices;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using Sentry;
 using Serilog;
 using SoundSwitch.Framework;
 using SoundSwitch.Framework.Configuration;
@@ -49,25 +48,7 @@ internal static class Program
     private static async Task OldMain()
     {
         using var mainCts = new CancellationTokenSource();
-        var sentryOptions = new SentryOptions
-        {
-            Dsn = "https://7d52dfb4f6554bf0b58b256337835332@o631137.ingest.sentry.io/5755327",
-            Environment = AssemblyUtils.GetReleaseState().ToString(),
-            DefaultTags = { { "ReleaseState", AssemblyUtils.GetReleaseState().ToString() } },
-            Release = $"{Application.ProductName}@{Application.ProductVersion}",
-            // Only track session if telemetry is enabled
-            AutoSessionTracking = AppConfigs.Configuration.Telemetry,
-        };
-        var user = new SentryUser
-        {
-            Id = AppConfigs.Configuration.UniqueInstallationId.ToString(),
-            Username = Environment.UserName
-        };
-
-        using var _ = SentrySdk.Init(sentryOptions);
-
-
-        SentrySdk.ConfigureScope(scope => { scope.User = user; });
+        
         InitializeLogger();
         Log.Information("Application Starts");
 #if !DEBUG
@@ -163,7 +144,6 @@ internal static class Program
                 HandleException(ex);
             }
 #endif
-        SentrySdk.EndSession();
         AppModel.Instance.Dispose();
         WindowsAPIAdapter.Stop();
         MMNotificationClient.Instance?.Dispose();
@@ -210,9 +190,7 @@ internal static class Program
     {
         if (exception == null)
             return;
-
-        var eventId = SentrySdk.CaptureException(exception, scope => { scope.AddAttachment(AppConfigs.Configuration.FileLocation); });
-
+        
         var exceptionMessage = exception.Message;
         if (exception.InnerException != null)
         {
@@ -224,8 +202,8 @@ internal static class Program
 
 {exceptionMessage}
 
-Would you like to share more information with the developers?";
-        var result = DialogResult.None;
+";
+        
         var syncContext = _synchronizationContext ?? SynchronizationContext.Current;
         syncContext?.Send(state =>
         {
@@ -233,12 +211,12 @@ Would you like to share more information with the developers?";
             {
                 try
                 {
-                    result = MessageBox.Show(message, $@"{Application.ProductName} crashed...", MessageBoxButtons.YesNo,
+                    MessageBox.Show(message, $@"{Application.ProductName} crashed...", MessageBoxButtons.OK,
                         MessageBoxIcon.Error);
                 }
                 catch (InvalidOperationException)
                 {
-                    result = MessageBox.Show(message, $@"{Application.ProductName} crashed...", MessageBoxButtons.YesNo,
+                    MessageBox.Show(message, $@"{Application.ProductName} crashed...", MessageBoxButtons.OK,
                         MessageBoxIcon.Error, MessageBoxDefaultButton.Button1, MessageBoxOptions.ServiceNotification);
                 }
             }
@@ -247,13 +225,5 @@ Would you like to share more information with the developers?";
                 Log.Warning("Couldn't warn the user about the crash");
             }
         }, null);
-
-
-        if (result != DialogResult.Yes) return;
-
-        using (new HourGlass())
-        {
-            BrowserUtil.OpenUrl($"https://soundswitch.aaflalo.me/#sentry?eventId={eventId}");
-        }
     }
 }

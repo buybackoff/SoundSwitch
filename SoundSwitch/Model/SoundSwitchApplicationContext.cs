@@ -13,7 +13,6 @@ using SoundSwitch.Framework.Banner.MicrophoneMute;
 using SoundSwitch.Framework.Configuration;
 using SoundSwitch.Framework.NotificationManager;
 using SoundSwitch.Framework.Profile;
-using SoundSwitch.Framework.Updater;
 using SoundSwitch.IPC.Pipe;
 using SoundSwitch.IPC.Pipe.Messages;
 using SoundSwitch.IPC.Pipe.Messages.GetProfileList;
@@ -43,16 +42,7 @@ public class SoundSwitchApplicationContext : ApplicationContext
         MMNotificationClient.Instance.Register();
 
         AppModel.Instance.InitializeMain(deviceActiveLister);
-
-        AppModel.Instance.NewVersionReleased += (sender, @event) =>
-        {
-            if (@event.UpdateMode == UpdateMode.Silent)
-            {
-                new AutoUpdater("/VERYSILENT").Update(
-                    @event.AppRelease, true);
-            }
-        };
-
+        
         _messageHandlerId = NamedPipe.RegisterMessageHandler(HandlePipeMessageAsync);
 
         if (AppConfigs.Configuration.FirstRun)
